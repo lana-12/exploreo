@@ -13,8 +13,10 @@ Ce projet est développé progressivement en suivant une méthode Agile.
 
 ### Actuelles
 
-- Recherche d'une destination
-- Géolocalisation d'une ville *(Sprint 1 à venir)*
+- Structure Symfony opérationnelle
+- Architecture frontend avec Twig, Bootstrap et SCSS
+- Première interface utilisateur en préparation
+
 
 ### À venir
 
@@ -48,6 +50,12 @@ Ce projet est développé progressivement en suivant une méthode Agile.
 ### Base de données
 
 - MariaDB
+
+### Outils
+
+- Webpack Encore
+- npm
+- Git
 
 ---
 
@@ -83,6 +91,11 @@ Lancer les serveurs :
 
 ```bash
 symfony serve
+
+
+npm run dev
+
+
 npm run build
 ```
 
