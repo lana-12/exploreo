@@ -1,25 +1,43 @@
 <!DOCTYPE html>
-<html>
+<html lang="fr">
+
     <head>
         <meta charset="UTF-8">
-        <title>{% block title %}Welcome!{% endblock %}</title>
-        <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 128 128%22><text y=%221.2em%22 font-size=%2296%22>⚫️</text><text y=%221.3em%22 x=%220.2em%22 font-size=%2276%22 fill=%22%23fff%22>sf</text></svg>">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+        <title>
+            {% block title %}Exploreo - Préparez votre destination!{% endblock %}
+        </title>
+        <meta name="description" content="Exploreo vous aide à préparer vos destinations grâce aux informations météo, localisation et activités.">
+            
         {% block stylesheets %}
             {{ encore_entry_link_tags('app') }}
+        {% endblock %}
+
+
+    </head>
+    <body class="d-flex flex-column min-vh-100">
+
+        {% block header %}
+            {% include "_partials/_header.html.twig" %}
+        {% endblock %}
+
+        {% include "_partials/_flash.html.twig" %}
+
+        <main class="flex-grow-1">
+            {% block body %}
+            
+            
+            {% endblock %}
+        </main>
+
+        {% block footer %}
+            {% include "_partials/_footer.html.twig" %}
         {% endblock %}
 
         {% block javascripts %}
             {{ encore_entry_script_tags('app') }}
         {% endblock %}
 
-        {% set frankenphpHotReload = app.request.server.get('FRANKENPHP_HOT_RELOAD') %}
-        {% if frankenphpHotReload %}
-        <meta name="frankenphp-hot-reload:url" content="{{ frankenphpHotReload }}">
-        <script src="https://cdn.jsdelivr.net/npm/idiomorph"></script>
-        <script src="https://cdn.jsdelivr.net/npm/frankenphp-hot-reload/+esm" type="module"></script>
-        {% endif %}
-    </head>
-    <body>
-        {% block body %}{% endblock %}
     </body>
 </html>
