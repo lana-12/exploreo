@@ -21,4 +21,15 @@ final class HomeController extends AbstractController
             'controller_name' => 'HomeController',
         ]);
     }
+    #[Route('/temporaryRoad', name: 'app_temporary_road')]
+    public function temporaryRoad(): Response
+    {
+
+         $this->addFlash(
+            'info',
+            'La connexion utilisateur sera disponible prochainement.'
+        );
+
+        return $this->redirectToRoute('app_home');
+    }
 }

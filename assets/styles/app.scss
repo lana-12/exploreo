@@ -1,23 +1,16 @@
 
+// Base
+@use './base/reset';
+@use './base/variables';
+@use './base/global';
+@use './base/mixins';
+
+// Components
+@use './components/navbar';
+@use './components/footer';
+
+
+// Pages
+@use './pages/home';
+
 @import "bootstrap/scss/bootstrap";
-
-
-body {
-    background-color: #f8f9fa;
-    color: #212529;
-    font-family: "Inter",
-        sans-serif;
-}
-
-
-/* ==========================================================
-   Typography
-   ========================================================== */
-
-// $font-family-base: "Inter", sans-serif;
-/* Navbar */
-
-
-.btn-primary {
-    background-color: #22c55e;
-}

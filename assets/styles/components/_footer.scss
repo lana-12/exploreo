@@ -1,0 +1,16 @@
+/* ==========================================================
+   Footer
+   ========================================================== */
+
+@use '../base/variables' as variables;
+
+.exploreo-footer {
+background: #f8fafc;
+border-top: 1px solid rgba(15, 23, 42, .08);
+    margin-top: 3rem;
+    padding: 2rem 0;
+    small {
+        color: variables.$secondary;
+    }
+
+}

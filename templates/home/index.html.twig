@@ -4,17 +4,24 @@
 
 {% block body %}
 
-	<section class="container py-5">
-		<div class="row">
-			<div class="col-12 text-center">
-				<h1>
-					Préparez votre prochaine destination
-				</h1>
-				<p class="lead">
-					Météo, localisation, activités et informations utiles réunies au même endroit.
-				</p>
+    {% include 'home/_hero.html.twig' %}
+
+	<section class="home-search py-5">
+		<div class="container">
+			<div
+				class="row align-items-center g-5">
+				{# Recherche #}
+				<div class="col-12 col-lg-6 order-1 order-lg-2">
+					{% include 'home/_presentation.html.twig' %}
+				</div>
+				{# Présentation #}
+				<div class="col-12 col-lg-6 order-2 order-lg-1">
+					{% include 'home/_search.html.twig' %}
+				</div>
 			</div>
 		</div>
 	</section>
+
+	{% include 'home/_advantages.html.twig' %}
 
 {% endblock %}

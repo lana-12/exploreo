@@ -1,6 +1,6 @@
-# 🚀 Roadmap Exploreo
+# Roadmap Exploreo
 
-## Sprint 0 — Initialisation du projet ✅
+## Sprint 0 — Initialisation du projet 
 
 Objectif : mettre en place une base technique solide.
 
@@ -8,25 +8,22 @@ Objectif : mettre en place une base technique solide.
 - [x] Configuration de la base de données
 - [x] Configuration Git
 - [x] Architecture du projet
-
-
-
 ---
 
-# Sprint 1 — Structure UX & première expérience utilisateur
+## Sprint 1 — Structure UX 
 
 Objectif : permettre à l'utilisateur de comprendre Exploreo et tester l'expérience.
 
 - [x] Configuration Webpack Encore
 - [x] Intégration SCSS
 - [x] Intégration Bootstrap 5
-- [ ] Création de la page d'accueil
-- [ ] Création de la navbar
-- [ ] Création du hero principal
-- [ ] Ajout du formulaire de recherche destination
-- [ ] Création des premières sections UI
-- [ ] Mise en place du design responsive mobile-first
-- [ ] Création des composants SCSS
+- [X] Création de la page d'accueil
+- [X] Création de la navbar
+- [X] Création du hero principal
+- [X] Ajout du formulaire de recherche destination UI
+- [X] Création des premières sections UI
+- [X] Mise en place du design responsive mobile-first
+- [X] Création des composants SCSS
 
 
 ---
@@ -55,6 +52,30 @@ Objectif : afficher les premières informations utiles.
 - [ ] Carte interactive
 
 
+---
+
+# Sprint X — Déploiement - A prevoir ici
+
+## Objectif
+
+Mettre Exploreo en production avec une procédure de déploiement propre.
+
+### Déploiement
+
+- [ ] Préparer l'environnement de production
+- [ ] Configurer les variables d'environnement
+- [ ] Compiler les assets (`npm run build`)
+- [ ] Vérifier les chemins des images
+- [ ] Déployer via FTP (Servange)
+- [ ] Exécuter `composer install --no-dev`
+- [ ] Vider le cache Symfony
+- [ ] Vérifier le fonctionnement complet
+- [ ] Documenter la procédure de déploiement
+
+### Bonus
+
+- [ ] Préparer un script de déploiement
+- [ ] Étudier un déploiement automatique (GitHub Actions)
 ---
 
 # Sprint 4 — Découverte touristique

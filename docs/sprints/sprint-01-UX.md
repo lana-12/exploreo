@@ -1,22 +1,24 @@
-# Sprint 1 — UX & Recherche de destination
+# Sprint 1 — Structure UX & première expérience utilisateur
 
 ## 🎯 Objectif
 
-Développer la première fonctionnalité d'Exploreo : permettre à un utilisateur de rechercher une destination sans avoir besoin de créer un compte.
+Construire la première expérience utilisateur d'Exploreo.
 
-Ce sprint pose les bases ergonomiques, fonctionnelles et techniques de l'application.
+L'objectif est que l'utilisateur comprenne immédiatement :
 
-L'objectif principal est que l'utilisateur comprenne en moins de cinq secondes :
+- ce que fait Exploreo ;
+- où effectuer une recherche ;
+- qu'il peut utiliser l'application sans créer de compte.
 
-* ce que fait l'application ;
-* où effectuer sa recherche ;
-* qu'il peut utiliser Exploreo sans créer de compte.
+Ce sprint pose les bases visuelles, ergonomiques et techniques de l'application.
+
+Aucune donnée réelle n'est encore récupérée depuis une API.
 
 ---
 
 # User Story
 
-**En tant qu'utilisateur**, je souhaite rechercher une ville afin d'obtenir rapidement les premières informations utiles pour préparer mon voyage.
+**En tant qu'utilisateur**, je souhaite découvrir Exploreo et comprendre son fonctionnement afin de pouvoir préparer une destination simplement.
 
 ---
 
@@ -24,45 +26,94 @@ L'objectif principal est que l'utilisateur comprenne en moins de cinq secondes :
 
 L'interface doit être :
 
-* simple ;
-* intuitive ;
-* rapide à comprendre ;
-* accessible sans authentification.
+- simple ;
+- intuitive ;
+- rapide à comprendre ;
+- responsive ;
+- accessible sans authentification.
 
-Le cœur de l'application est la recherche d'une destination.
+Le parcours utilisateur doit être réduit au minimum :
 
-Le parcours utilisateur doit rester fluide, sans distraction ni navigation complexe.
+Arrivée sur le site → compréhension → action principale.
 
 ---
 
-# Structure de la page
+# Objectifs techniques
 
-La page d'accueil est volontairement minimaliste et constitue l'unique point d'entrée de l'application.
+## Frontend
+
+- [x] Configuration Webpack Encore
+- [x] Intégration SCSS
+- [x] Intégration Bootstrap 5
+- [x] Création de la page d'accueil
+- [x] Création de la navbar responsive
+- [x] Création du hero principal
+- [x] Ajout du formulaire de recherche destination (UI uniquement)
+- [x] Création des premières sections UI
+- [x] Mise en place du design responsive mobile-first
+- [x] Création des composants SCSS
+
+---
+
+# Structure de la page d'accueil
+
+La page d'accueil constitue l'entrée principale d'Exploreo.
 
 Elle comprend :
 
-* une navbar légère ;
-* une section Hero ;
-* une courte présentation du produit ;
-* une zone de recherche ;
-* une zone d'affichage des résultats ;
-* une section présentant les principaux avantages d'Exploreo.
+- une navbar légère ;
+- une section Hero ;
+- une présentation rapide du concept ;
+- un formulaire de recherche ;
+- une section avantages.
 
+Structure :
+
+La présentation et la recherche sont organisées différemment selon le support :
+
+### Mobil 
+```text
+Accueil/
+├── Navbar
+├── Hero
+├── Présentation Exploreo
+├── Recherche destination
+├── Pourquoi Exploreo ?
+
+```
+### Desktop
+```text
+Accueil/
+├── Navbar
+├── Hero
+├── Recherche destination
+├── Présentation Exploreo
+├── Pourquoi Exploreo ?
+
+```
 ---
 
 # Navbar
 
 La navigation reste volontairement minimaliste.
 
-```text
-Exploreo                    Se connecter
-```
 
-Le bouton **Se connecter** est présent mais secondaire. L'utilisateur doit pouvoir utiliser l'application sans être authentifié.
+Le bouton **Se connecter** est présent mais secondaire.
+
+L'utilisation d'Exploreo doit rester possible sans compte.
+
+Pour le moment :
+
+- le bouton affiche une information temporaire ;
+- l'authentification sera développée dans un prochain sprint.
 
 ---
 
 # Hero
+
+## Objectif
+
+Le Hero doit orienter naturellement l'utilisateur vers l'action principale : la recherche de destination.
 
 ## Titre
 
@@ -72,245 +123,172 @@ Le bouton **Se connecter** est présent mais secondaire. L'utilisateur doit pouv
 
 > Météo, activités, tourisme et données utiles en un seul endroit.
 
+Le bouton principal doit orienter naturellement vers la recherche.
+
 ---
 
 # Présentation du produit
 
-Sous le Hero, une courte description permet de comprendre immédiatement l'objectif de l'application.
+Une courte section explique le fonctionnement.
 
 Exemple :
 
-> Tapez une ville et obtenez immédiatement les données utiles : météo, localisation et informations pratiques.
+> Tapez une ville et découvrez les informations essentielles pour préparer votre voyage.
 
-Cette section doit rester concise (une ou deux phrases maximum).
-
----
-
-# Recherche
-
-La recherche constitue l'élément central de l'interface.
-
-## Champ
-
-Placeholder :
-
-```text
-Tapez une ville (ex : Marseille, Tokyo...)
-```
-
-## Bouton
-
-```text
-Explorer
-```
-
-L'utilisateur doit identifier immédiatement cette zone comme l'action principale de la page.
+Cette présentation doit rester courte et accessible.
 
 ---
 
-# Résultats
+# Recherche destination
 
-Après la recherche, les informations sont affichées directement sous le formulaire.
+La recherche est l'action principale de la page.
 
-## Sprint 1
+## Interface
 
-Les données affichées sont :
+Champ :
 
-* le nom de la ville ;
-* le pays ;
-* les coordonnées GPS (latitude / longitude).
+> Tapez une ville (ex:Montpellier)
 
-## Sprints suivants
+> Explorer
 
-Les fonctionnalités suivantes seront progressivement ajoutées :
+Dans ce sprint :
 
-* météo ;
-* carte interactive ;
-* activités ;
-* hébergements ;
-* score de destination.
+- le formulaire est uniquement visuel ;
+- aucune recherche réelle n'est effectuée.
+
+La logique métier sera développée dans le Sprint 2.
+
+---
+
+# Section "Pourquoi Exploreo ?"
+
+Présenter simplement les bénéfices.
+
+Exemple :
+
+🌍 Préparez vos voyages rapidement.
+
+🌤️ Retrouvez les informations essentielles d'une destination.
+
+⚡ Utilisez Exploreo sans inscription.
 
 ---
 
 # Responsive Design
 
-Le développement suit une approche **Mobile First**.
+Le développement suit une approche :
+
+**Mobile First**
 
 ## Mobile
 
-* champ de recherche pleine largeur ;
-* bouton large et facilement accessible ;
-* résultats affichés verticalement ;
-* contenu centré avec des espacements confortables.
+- contenu centré ;
+- formulaire pleine largeur ;
+- bouton facilement accessible ;
+- sections empilées verticalement.
 
 ## Desktop
 
-* contenu centré ;
-* largeur maximale de 900 px ;
-* cartes affichées en grille lorsque nécessaire.
-
----
-
-# Section « Pourquoi Exploreo ? »
-
-Une courte section en bas de page présente les bénéfices de l'application.
-
-Exemple :
-
-* 🌍 Planifiez vos voyages rapidement.
-* 🌤️ Consultez les informations essentielles d'une destination.
-* ⚡ Utilisez l'application sans inscription.
-
-Cette section informe l'utilisateur sans surcharger l'interface.
-
----
-
-# Authentification
-
-Deux modes d'utilisation sont prévus.
-
-## Mode public
-
-Accessible sans connexion.
-
-Fonctionnalités :
-
-* recherche d'une destination ;
-* consultation des résultats.
-
-## Mode connecté
-
-Fonctionnalités prévues :
-
-* favoris ;
-* historique des recherches ;
-* préférences utilisateur.
-
-L'authentification ne doit jamais bloquer l'utilisation des fonctionnalités principales.
+- largeur maximale du contenu ;
+- présentation plus espacée ;
+- cartes et blocs organisés en grille.
 
 ---
 
 # Choix graphiques
 
-Technologies utilisées :
+Technologies :
 
-* Twig ;
-* Bootstrap 5 ;
-* SCSS ;
-* JavaScript.
+- Twig ;
+- Bootstrap 5 ;
+- SCSS ;
+- JavaScript ES6.
 
-Principes de conception :
+Principes :
 
-* interface épurée ;
-* fond clair ou léger dégradé ;
-* carte centrale mettant en valeur la recherche ;
-* bouton d'action (CTA) bien visible ;
-* animations discrètes.
-
----
-
-# Hiérarchie visuelle
-
-L'ordre de lecture de la page doit guider naturellement l'utilisateur :
-
-1. le titre ;
-2. le sous-titre ;
-3. la présentation du produit ;
-4. le champ de recherche ;
-5. les résultats.
-
-Cette hiérarchie permet de comprendre rapidement le fonctionnement de l'application.
+- interface claire ;
+- design moderne ;
+- espaces importants ;
+- hiérarchie visuelle forte ;
+- animations discrètes.
 
 ---
 
-# Parcours utilisateur
+# Composants SCSS
 
-Le scénario d'utilisation attendu est le suivant :
-
-1. l'utilisateur arrive sur la page d'accueil ;
-2. il identifie immédiatement le champ de recherche ;
-3. il saisit une ville (ex. : Montpellier) ;
-4. il clique sur **Explorer** ;
-5. les premiers résultats s'affichent sous le formulaire.
-
-Le parcours se limite volontairement à une seule action afin de limiter la friction.
-
----
-
-# Architecture technique
-
-## API
-
-* Nominatim
-
-## Composants Symfony
-
-### Controller
-
-* SearchController
-
-### Service
-
-* GeoLocationService
-
-### DTO
-
-* CityDTO
-
----
-
-# Flux applicatif
+Organisation prévue :
 
 ```text
-Utilisateur
-      │
-      ▼
-Saisie d'une ville
-      │
-      ▼
-SearchController
-      │
-      ▼
-GeoLocationService
-      │
-      ▼
-API Nominatim
-      │
-      ▼
-CityDTO
-      │
-      ▼
-Twig
-      │
-      ▼
-Affichage des résultats
+assets/styles
+
+├── app.scss
+
+├── base/
+│   ├── _global.scss
+│   ├── _reset.scss
+│   ├── _variables.scss
+│   └── _mixins.scss
+    
+
+├── components/
+│   ├── _navbar.scss
+│   └── footer.scss
+
+└── pages/
+    └── _home.scss
+
 ```
+# Architecture Twig
+
+La page d'accueil est découpée en composants :
+
+```text
+templates/
+
+home/
+├── index.html.twig
+├── _hero.html.twig
+├── _presentation.html.twig
+├── _search.html.twig
+└── _advantages.html.twig
+
+_partial/
+├── _header.html.twig
+├── _footer.html.twig
+└── _flash.html.twig
+
+```
+---
+
+# Critères de validation Sprint 1
+
+À la fin du sprint :
+
+L'utilisateur doit pouvoir :
+
+- accéder à la page d'accueil ;
+- comprendre l'objectif d'Exploreo ;
+- identifier immédiatement la recherche de destination comme action principale. ;
+- utiliser l'application sans compte ;
+- consulter une interface responsive et cohérente.
+
 
 ---
 
-# Critères de validation
-
-À la fin du sprint, l'utilisateur doit pouvoir :
-
-* accéder à la page d'accueil ;
-* comprendre immédiatement l'objectif de l'application ;
-* saisir une ville ;
-* lancer une recherche ;
-* récupérer les coordonnées de la ville ;
-* consulter les résultats dans une interface claire et responsive.
-
----
 
 # Hors périmètre
 
-Les fonctionnalités suivantes ne sont pas incluses dans ce sprint :
+Les éléments suivants ne sont pas développés :
 
-* météo ;
-* carte interactive ;
-* activités ;
-* hébergements ;
-* favoris ;
-* historique ;
-* authentification complète.
+- appel API ;
+- recherche réelle ;
+- géolocalisation ;
+- météo ;
+- carte interactive ;
+- activités ;
+- hébergements ;
+- favoris ;
+- historique ;
+- authentification complète.
 
-Ces fonctionnalités seront développées lors des prochains sprints.
+Ces fonctionnalités seront développées dans les prochains sprints.
