@@ -1,0 +1,16 @@
+/* ==========================================================
+   Mixins
+   ========================================================== */
+@use "sass:map";
+@use './variables' as variables;
+
+/* ==================
+Media-query
+================ */
+
+
+@mixin media-breakpoint($size) {
+    @media screen and (min-width: map.get(variables.$breakpoints, $size)) {
+        @content;
+    }
+}

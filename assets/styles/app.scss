@@ -1,0 +1,16 @@
+
+// Base
+@use './base/reset';
+@use './base/variables';
+@use './base/global';
+@use './base/mixins';
+
+// Components
+@use './components/navbar';
+@use './components/footer';
+
+
+// Pages
+@use './pages/home';
+
+@import "bootstrap/scss/bootstrap";

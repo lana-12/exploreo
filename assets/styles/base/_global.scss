@@ -1,0 +1,16 @@
+/* ==========================================================
+   Global
+   ========================================================== */
+
+@use './variables' as variables;
+
+/* ==================
+Body
+================ */
+body {
+
+    background-color: variables.$body-bg;
+    color: variables.$text-color;
+    font-family: variables.$font-family-base;
+
+}

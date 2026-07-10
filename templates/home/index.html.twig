@@ -1,0 +1,27 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ parent() }}{% endblock %}
+
+{% block body %}
+
+    {% include 'home/_hero.html.twig' %}
+
+	<section class="home-search py-5">
+		<div class="container">
+			<div
+				class="row align-items-center g-5">
+				{# Recherche #}
+				<div class="col-12 col-lg-6 order-1 order-lg-2">
+					{% include 'home/_presentation.html.twig' %}
+				</div>
+				{# Présentation #}
+				<div class="col-12 col-lg-6 order-2 order-lg-1">
+					{% include 'home/_search.html.twig' %}
+				</div>
+			</div>
+		</div>
+	</section>
+
+	{% include 'home/_advantages.html.twig' %}
+
+{% endblock %}

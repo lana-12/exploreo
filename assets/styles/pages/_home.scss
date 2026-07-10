@@ -1,0 +1,179 @@
+/* ==========================================================
+   Home
+   ========================================================== */
+
+@use '../base/variables' as variables;
+@use '../base/mixins' as mixins;
+
+
+/* ==================
+Hero
+================ */
+.hero {
+
+    padding: 5rem 0;
+    background: linear-gradient(180deg,
+                rgba(variables.$primary, 0.08),
+                transparent);
+
+    .hero-title {
+        color: variables.$primary;
+        font-size: 3rem;
+        font-weight: 700;
+
+        @include mixins.media-breakpoint(md) {
+            font-size: 2.2rem;
+            text-align: center;
+        }
+
+    }
+    
+    .hero-subtitle {
+        color: variables.$text-light;
+        font-size: 1.2rem;
+        margin-top: 1.5rem;
+
+        @include mixins.media-breakpoint(md) {
+            text-align: center;
+        }
+    }
+
+        .hero-illustration {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+    
+            img {
+                width: 100%;
+                max-width: 420px;
+                height: auto;
+            }
+    }
+}
+
+.home-search {
+    padding: 5rem 0;
+    background: linear-gradient(180deg,
+            transparent,
+            rgba(variables.$primary, .08));
+
+    /* ==================
+    Présentation
+    ================ */
+    .presentation {
+        padding: 4rem 0;
+        .presentation-content {
+            max-width: 700px;
+            margin: auto;
+    
+            .presentation-title {
+                color: variables.$text-color;
+                font-weight: 700;
+                font-size: 2rem;
+                margin-bottom: 1rem;
+                &::after {
+                    content: "";
+                    display: block;
+                    width: 50px;
+                    height: 4px;
+                    background: variables.$primary;
+                    margin: 1rem auto 0;
+                    border-radius: 10px;
+                }
+            }
+    
+            .presentation-text {
+                color: variables.$primary;
+                font-size: 1.1rem;
+                line-height: 1.7;
+            }
+        }
+    }
+
+    /* ==================
+    Search-Home
+    ================ */
+    .search-box {
+        background: variables.$white;
+        padding: 2rem;
+        border-radius: 1rem;
+        box-shadow: variables.$shadow-md;
+        .search-title {
+            color: variables.$text-color;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+        }
+        .form-control {
+            min-height: 55px;
+        }
+        .btn {
+            min-height: 55px;
+            font-weight: 600;
+        }
+    }
+}
+
+/* ==================
+   Avantages
+================== */
+.advantages {
+    padding: 5rem 0;
+    .section-title {
+        color: variables.$text-color;
+        font-size: 2rem;
+        font-weight: 700;
+        margin-bottom: 1rem;
+    }
+    .section-subtitle {
+        color: variables.$text-light;
+        max-width: 700px;
+        margin: 0 auto;
+        line-height: 1.7;
+    }
+    .advantage-card {
+        height: 100%;
+        padding: 2rem 2rem;
+        text-align: center;
+        background: #fff;
+        border-radius: variables.$radius-lg;
+        box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+
+        transition: transform .25s ease,
+            box-shadow .25s ease,
+            border-color .25s ease;
+
+        .advantage-icon {
+            width: 75px;
+            height: 75px;
+            margin: 0 auto 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: rgba(37, 99, 235, .08);
+            i {
+                font-size: 2.8rem;
+                color: variables.$primary;
+            }
+        }
+
+        h3 {
+            color: variables.$text-color;
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        p {
+            color: variables.$text-light;
+            margin: 0;
+            line-height: 1.7;
+        }
+
+        &:hover {
+            transform: translateY(-8px);
+            border-color: rgba(37, 99, 235, .2);
+            box-shadow:0 20px 40px rgba(15, 23, 42, .12);        }
+
+    }
+}

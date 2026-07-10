@@ -1,0 +1,26 @@
+/* ==========================================================
+   Header
+   ========================================================== */
+@use '../base/variables' as variables;
+
+/* ==================
+Navbar
+================ */
+.exploreo-navbar {
+    background-color: variables.$surface;
+    box-shadow: variables.$shadow-sm;
+    .navbar-brand {
+        color: variables.$primary;
+        font-weight: 700;
+        font-size: 1.4rem;
+        &:hover {
+            color: variables.$secondary;
+        }
+    }
+    .nav-link {
+        color: variables.$text-color;
+        &:hover {
+            color: variables.$primary;
+        }
+    }
+}
