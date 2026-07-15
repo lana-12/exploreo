@@ -7,20 +7,20 @@
 Navbar
 ================ */
 .exploreo-navbar {
-    background-color: variables.$surface;
+    background-color: variables.$white;
     box-shadow: variables.$shadow-sm;
     .navbar-brand {
-        color: variables.$primary;
+        color: variables.$exploreo;
         font-weight: 700;
         font-size: 1.4rem;
         &:hover {
-            color: variables.$secondary;
+            color: variables.$nature;
         }
     }
     .nav-link {
         color: variables.$text-color;
         &:hover {
-            color: variables.$primary;
+            color: variables.$exploreo;
         }
     }
 }

@@ -1,33 +1,50 @@
 
 # Exploreo
 
-Exploreo est une application web permettant d'agréger, de normaliser et de présenter des données provenant de plusieurs APIs afin d'aider l'utilisateur à préparer une destination.
+Exploreo est une application web développée avec **Symfony 7** permettant d'agréger, de normaliser et de présenter des données provenant de plusieurs APIs afin d'aider les utilisateurs à préparer leurs voyages.
 
-L'objectif est d'aider les voyageurs à préparer un séjour grâce à des données provenant de plusieurs APIs (météo, géolocalisation, points d'intérêt, activités, etc.).
+L'objectif est de centraliser, au sein d'une seule interface, les informations essentielles d'une destination : géolocalisation, météo, points d'intérêt, hébergements, activités et, à terme, des recommandations personnalisées grâce à l'intelligence artificielle.
 
-Ce projet est développé progressivement en suivant une méthode Agile.
+Ce projet est développé progressivement selon une **méthode Agile**, avec une documentation complète des choix techniques et de l'évolution de chaque sprint.
 
 ---
 
-## ✨ Fonctionnalités
+# ✨ Fonctionnalités
 
-### Actuelles
+## ✅ Actuelles
 
-- Structure Symfony opérationnelle
-- Architecture frontend avec Twig, Bootstrap et SCSS
-- Première interface utilisateur en préparation
+- Initialisation complète du projet Symfony
+- Architecture applicative prête à évoluer
+- Variables d'environnement sécurisées
+- Base de données configurée
+- Architecture frontend avec Twig, Bootstrap 5 et SCSS
+- Interface utilisateur responsive (Mobile First)
+- Page d'accueil complète
+- Navigation minimaliste
+- Hero section
+- Barre de recherche (interface)
+- Composants Twig réutilisables
+- Documentation technique et fonctionnelle
+- Recherche de destination
+- Intégration de l'API Nominatim
+- Géolocalisation d'une ville
+- Normalisation des données avec un DTO
 
-
-### À venir
+## 🚀 À venir
 
 - Météo
-- Points d'intérêt
 - Carte interactive
+- Points d'intérêt
+- Activités touristiques
+- Hébergements
+- Authentification
 - Favoris
-- Historique
+- Historique des recherches
 - Comparaison de destinations
+- Tableau de bord utilisateur
 - Recommandations personnalisées
-- IA
+- Intégration Python
+- Intelligence artificielle
 
 ---
 
@@ -55,7 +72,9 @@ Ce projet est développé progressivement en suivant une méthode Agile.
 
 - Webpack Encore
 - npm
+- Composer
 - Git
+- GitHub
 
 ---
 
@@ -92,26 +111,32 @@ Lancer les serveurs :
 ```bash
 symfony serve
 
-
-npm run dev
-
-
-npm run build
 ```
+Compiler les assets :
+
+```bash
+npm run dev
+```
+
 
 ---
 
 ## 📅 Roadmap
 
 - [x] Sprint 0 — Initialisation du projet
-- [ ] Sprint 1 — Recherche de destination
-- [ ] Sprint 2 — Météo
-- [ ] Sprint 3 — Tourisme
-- [ ] Sprint 4 — Authentification
-- [ ] Sprint 5 — Comparaison
-- [ ] Sprint 6 — Score personnalisé
-- [ ] Sprint 7 — Python
-- [ ] Sprint 8 — IA
+- [x] Sprint 1 — Interface utilisateur & expérience utilisateur
+- [x] Sprint 2 — Recherche de destination & géolocalisation API
+
+- [ ] Sprint 3 — Informations météo d'une destination
+- [ ] Sprint 4 — Carte interactive & localisation
+- [ ] Sprint 5 — Points d'intérêt et activités touristiques
+- [ ] Sprint 6 — Hébergements et informations pratiques
+- [ ] Sprint 7 — Expérience utilisateur avancée (favoris, historique)
+- [ ] Sprint 8 — Authentification et espace personnel
+- [ ] Sprint 9 — Comparaison de destinations
+- [ ] Sprint 10 — Tableau de bord utilisateur
+- [ ] Sprint 11 — Traitements Python et analyse de données
+- [ ] Sprint 12 — Intelligence artificielle et recommandations personnalisées
 
 ---
 
@@ -136,12 +161,31 @@ src/
 
 ---
 
+# 📖 Documentation
+
+Le projet est documenté à chaque étape de son développement.
+
+Le dossier `docs/` contient notamment :
+
+- Architecture technique
+- Roadmap
+- APIs utilisées
+- Guide de développement
+- Décisions techniques
+- Documentation de chaque sprint
+
+---
+
+
 ## 📖 Méthodologie
 
 Ce projet est développé selon une approche Agile.
 
 Chaque sprint comprend :
 
+
+- Définition des objectifs ;
+- Conception UX ;
 - User Stories
 - Développement
 - Tests
@@ -152,4 +196,4 @@ Chaque sprint comprend :
 
 ## 📄 Licence
 
-Projet personnel à but pédagogique et démonstratif.
+Projet personnel réalisé à des fins de démonstration technique et de constitution d'un portfolio Symfony.

@@ -1,0 +1,71 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}
+	{{ city.name }}
+	- Exploreo
+{% endblock %}
+
+{% block body %}
+
+<section class="destination-page py-5">
+	<div class="container">
+		{% include 'search/_headerResult.html.twig' %}
+
+		<div class="row g-4 mt-4">
+			<div class="col-12 col-md-6">
+				<div class="feature-card">
+					<h3>
+						🌤 Météo
+					</h3>
+
+					<p>
+						Informations météo bientôt disponibles.
+					</p>
+
+				</div>
+
+			</div>
+
+
+			<div class="col-12 col-md-6">
+
+				<div class="feature-card">
+
+					<h3>
+						🗺 Carte
+					</h3>
+
+					<p>
+						Explorez la destination sur une carte interactive bientôt disponibles.
+					</p>
+
+				</div>
+
+			</div>
+
+
+			<div class="col-12 col-md-6">
+
+				<div class="feature-card">
+
+					<h3>
+						🎯 Activités
+					</h3>
+
+					<p>
+						Découvrez les activités à proximité bientôt disponibles.
+					</p>
+
+				</div>
+
+			</div>
+
+
+		</div>
+
+	</div>
+</section>
+
+
+	
+{% endblock %}
