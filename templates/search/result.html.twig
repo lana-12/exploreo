@@ -9,63 +9,43 @@
 
 <section class="destination-page py-5">
 	<div class="container">
-		{% include 'search/_headerResult.html.twig' %}
 
-		<div class="row g-4 mt-4">
-			<div class="col-12 col-md-6">
-				<div class="feature-card">
-					<h3>
-						🌤 Météo
-					</h3>
-
-					<p>
-						Informations météo bientôt disponibles.
-					</p>
-
-				</div>
-
+		<div class="row g-4">
+			{# Colonne gauche #}
+			<div class="col-12 col-lg-5">
+				{% include 'search/_headerResult.html.twig' %}
 			</div>
 
-
-			<div class="col-12 col-md-6">
-
-				<div class="feature-card">
-
-					<h3>
-						🗺 Carte
-					</h3>
-
-					<p>
-						Explorez la destination sur une carte interactive bientôt disponibles.
-					</p>
-
+			{# Colonne droite #}
+			<div class="col-12 col-lg-7">
+				{% include 'search/_weatherResult.html.twig' %}
+				<div class="mt-4">
+					<div class="feature-card">
+						<h3>
+							🗺 Carte
+						</h3>
+						<p>
+							Explorez la destination sur une carte interactive bientôt disponible.
+						</p>
+					</div>
 				</div>
-
 			</div>
+		</div>
 
-
-			<div class="col-12 col-md-6">
-
+		{# Activités pleine largeur #}
+		<div class="row mt-5">
+			<div class="col-12">
 				<div class="feature-card">
-
 					<h3>
 						🎯 Activités
 					</h3>
-
 					<p>
-						Découvrez les activités à proximité bientôt disponibles.
+						Découvrez les activités à proximité bientôt disponible.
 					</p>
-
 				</div>
-
 			</div>
-
-
 		</div>
 
 	</div>
 </section>
-
-
-	
 {% endblock %}
