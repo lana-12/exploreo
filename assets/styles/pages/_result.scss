@@ -1,0 +1,69 @@
+/* ==========================================================
+   Explore Result
+   ========================================================== */
+@use '../base/variables' as variables;
+
+.destination-page {
+    background: variables.$body-bg;
+    min-height: 100vh;
+
+
+    .destination-card {
+        background: variables.$white;
+        padding: 2rem;
+        border-radius: 1rem;
+        box-shadow: variables.$shadow-md;
+        border: 2px solid variables.$nature;
+
+        .destination-title {
+            font-weight: 700;
+            color: variables.$exploreo;
+        }
+    
+    
+        .destination-country {
+            color: variables.$nature;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+        }
+    
+    
+        .destination-introduction {
+            line-height: 1.7;
+        }
+    
+    
+        hr {
+            margin: 2rem 0;
+        }
+    
+    }
+
+    .feature-card {
+
+        background: variables.$white;
+
+        padding: 1.5rem;
+
+        border-radius: variables.$radius-lg;
+
+        box-shadow: variables.$shadow-sm;
+
+        border: 1px solid variables.$border-color;
+
+        height: 100%;
+
+
+        h3 {
+            color: variables.$exploreo;
+            font-size: 1.2rem;
+        }
+
+
+        p {
+            color: variables.$text-light;
+        }
+
+    }
+
+}

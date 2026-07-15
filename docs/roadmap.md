@@ -30,15 +30,15 @@ Objectif : permettre à l'utilisateur de comprendre Exploreo et tester l'expéri
 
 # Sprint 2 — Recherche et géolocalisation
 
-Objectif : permettre de rechercher une destination réelle.
-
-- [ ] Intégration API Nominatim
-- [ ] Recherche d'une ville
-- [ ] Gestion des résultats
-- [ ] Premier DTO Destination
-- [ ] Premier service Symfony
-- [ ] Gestion des erreurs API
-
+Objectif : permettre à l'utilisateur de rechercher une destination réelle grâce à une API externe.
+- [x] Intégration API Nominatim
+- [x] Recherche d'une ville
+- [x] Récupération des coordonnées GPS
+- [x] Création du CityDTO
+- [x] Création du GeoLocationService
+- [x] Gestion des erreurs utilisateur
+- [x] Affichage dynamique des résultats dans Twig
+- [x] Mise en place du pattern PRG
 
 ---
 

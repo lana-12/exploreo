@@ -13,11 +13,11 @@ Hero
 
     padding: 5rem 0;
     background: linear-gradient(180deg,
-                rgba(variables.$primary, 0.08),
+                rgba(variables.$exploreo, 0.08),
                 transparent);
 
     .hero-title {
-        color: variables.$primary;
+        color: variables.$exploreo;
         font-size: 3rem;
         font-weight: 700;
 
@@ -55,7 +55,7 @@ Hero
     padding: 5rem 0;
     background: linear-gradient(180deg,
             transparent,
-            rgba(variables.$primary, .08));
+            rgba(variables.$exploreo, .08));
 
     /* ==================
     Présentation
@@ -76,14 +76,14 @@ Hero
                     display: block;
                     width: 50px;
                     height: 4px;
-                    background: variables.$primary;
+                    background: variables.$exploreo;
                     margin: 1rem auto 0;
                     border-radius: 10px;
                 }
             }
     
             .presentation-text {
-                color: variables.$primary;
+                color: variables.$exploreo;
                 font-size: 1.1rem;
                 line-height: 1.7;
             }
@@ -109,6 +109,7 @@ Hero
         .btn {
             min-height: 55px;
             font-weight: 600;
+            background-color: variables.$exploreo;
         }
     }
 }
@@ -153,7 +154,7 @@ Hero
             background: rgba(37, 99, 235, .08);
             i {
                 font-size: 2.8rem;
-                color: variables.$primary;
+                color: variables.$exploreo;
             }
         }
 

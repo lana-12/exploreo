@@ -292,3 +292,7 @@ Les éléments suivants ne sont pas développés :
 - authentification complète.
 
 Ces fonctionnalités seront développées dans les prochains sprints.
+
+# ✅ Statut
+
+Sprint 2 : Terminé

@@ -2,16 +2,22 @@
 	<h2 class="search-title">
 		Rechercher une destination
 	</h2>
-	<form>
-		<div class="mb-3">
-			<label for="destination" class="visually-hidden">
-				Destination
-			</label>
-			<input type="text" class="form-control form-control-lg" 
-            id="destination" placeholder="Tapez une ville (ex : Montpellier)">
-		</div>
-		<button type="submit" class="btn btn-primary btn-lg w-100">
-			Explorer
-		</button>
-	</form>
+	{{ form_start(searchForm, {
+		'action': path('app_explore_search'),
+		'method': 'POST'
+	}) }}
+	<div class="mb-3">
+		{{ form_label(searchForm.destination, null, {
+			'label_attr': {
+				'class': 'visually-hidden'
+			}
+		}) }}
+
+		{{ form_widget(searchForm.destination) }}
+		{{ form_errors(searchForm.destination) }}
+	</div>
+	<button type="submit" class="btn btn-lg w-100">
+		Explorer
+	</button>
+	{{ form_end(searchForm) }}
 </div>
