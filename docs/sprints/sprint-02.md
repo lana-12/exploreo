@@ -7,7 +7,6 @@
 # 🎯 Objectif
 
 Rendre la recherche de destination fonctionnelle.
-
 Lorsqu'un utilisateur saisit une ville, Exploreo doit :
 
 - récupérer la destination recherchée ;
@@ -35,32 +34,24 @@ Ce sprint marque le passage d'une interface statique à une première fonctionna
 # 🧠 Décisions techniques
 
 Les choix d'architecture appliqués durant ce sprint sont détaillés dans :
-
 `docs/decisions.md`
 
 Décisions concernées :
-
 - utilisation des DTO pour normaliser les données API ;
 - utilisation du pattern PRG pour la gestion du formulaire.
 
 # User Story
 
 En tant que voyageur,
-
 Je veux rechercher une destination,
-
 Afin d'obtenir ses premières informations géographiques et commencer la préparation de mon séjour.
 
 ## Critères d'acceptation
 
 ✔ Je peux saisir une destination dans le formulaire.
-
 ✔ Je peux lancer une recherche.
-
 ✔ Les informations principales de la destination sont affichées.
-
 ✔ Les coordonnées géographiques sont récupérées pour alimenter les futures fonctionnalités.
-
 ✔ Un message clair apparaît si la recherche échoue.
 
 ---
@@ -68,22 +59,15 @@ Afin d'obtenir ses premières informations géographiques et commencer la prépa
 # 🧭 Parcours utilisateur
 
 ## Avant Sprint 2
-
 La recherche était uniquement visuelle.
 
 ```text
 Utilisateur
-
     ↓
-
 Champ recherche
-
     ↓
-
 Bouton Explorer
-
     ↓
-
 Aucune action
 ```
 
@@ -95,31 +79,18 @@ La recherche devient fonctionnelle.
 
 ```text
 Utilisateur
-
     ↓
-
 Recherche d'une ville
-
     ↓
-
 SearchController
-
     ↓
-
 GeoLocationService
-
     ↓
-
 API Nominatim
-
     ↓
-
 CityDTO
-
     ↓
-
 Twig
-
     ↓
 
 Affichage résultat
@@ -136,30 +107,6 @@ Service de géocodage basé sur les données OpenStreetMap.
 ## Rôle
 
 Transformer un nom de ville en informations géographiques.
-
-Exemple :
-
-Entrée :
-
-```text
-Montpellier
-```
-
-Résultat :
-
-```text
-Nom :
-Montpellier
-
-Pays :
-France
-
-Latitude :
-43.6108
-
-Longitude :
-3.8767
-```
 
 ---
 
@@ -201,9 +148,7 @@ Responsabilités :
 ### CityDTO
 
 Objectif :
-
 Ne pas utiliser directement les réponses JSON des APIs.
-
 Les données externes sont transformées dans un objet interne à l'application.
 
 ---
@@ -232,45 +177,25 @@ src/
 
 ```text
 Utilisateur
-
 ↓
-
 HTTP Request
-
 ↓
-
 Symfony Router
-
 ↓
-
 SearchController
-
 ↓
-
 GeoLocationService
-
 ↓
-
 HttpClient
-
 ↓
-
 API Nominatim
-
 ↓
-
 JSON
-
 ↓
-
 CityDTO
-
 ↓
-
 Twig
-
 ↓
-
 HTML
 ```
 
@@ -325,7 +250,6 @@ Exemple :
 ```text
 [           ]
 ```
-
 Résultat :
 
 ```text
@@ -337,7 +261,6 @@ Veuillez saisir une destination.
 ## Ville inexistante
 
 Exemple :
-
 ```text
 Ville inconnue123
 ```
@@ -353,7 +276,6 @@ Aucun résultat trouvé.
 ## API indisponible
 
 Résultat :
-
 ```text
 Le service de localisation est temporairement indisponible.
 ```
@@ -409,22 +331,6 @@ Longitude :
 
 ---------------------------------
 ```
-
----
-
-# 🧠 Compétences développées
-
-Ce sprint permet de mettre en pratique :
-
-✔ Consommation d'une API REST  
-✔ Utilisation de HttpClient Symfony  
-✔ Création d'un service métier  
-✔ Création d'un DTO  
-✔ Injection de dépendances  
-✔ Séparation des responsabilités  
-✔ Gestion des erreurs  
-
----
 
 ## Evolutions fonctionnelles
 

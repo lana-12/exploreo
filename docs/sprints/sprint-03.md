@@ -7,7 +7,6 @@
 # 🎯 Objectif
 
 Après avoir permis à l'utilisateur de rechercher une destination et de récupérer ses coordonnées géographiques, Exploreo va enrichir cette information avec les premières données utiles au voyageur.
-
 L'objectif de ce sprint est d'afficher les conditions météorologiques d'une destination.
 
 ---
@@ -16,23 +15,23 @@ L'objectif de ce sprint est d'afficher les conditions météorologiques d'une de
 
 À la fin du sprint :
 
-- [ ] Intégration d'une API météo gratuite
-- [ ] Création d'un service météo dédié
-- [ ] Création d'un DTO météo
-- [ ] Récupération des données météorologiques
-- [ ] Affichage de la température actuelle
-- [ ] Affichage des conditions météo
-- [ ] Liaison entre les données géographiques et météorologiques
-- [ ] Affichage dans une interface cohérente avec Exploreo
+- [x] Intégration d'une API météo gratuite
+- [x] Création d'un service météo dédié
+- [x] Création d'un DTO météo
+- [x] Récupération des données météorologiques
+- [x] Affichage de la température actuelle
+- [x] Affichage des conditions météo
+- [x] Liaison entre les données géographiques et météorologiques
+- [x] Affichage dans une interface cohérente avec Exploreo
+- [x] Gestion des erreurs API météo
+- [x] Création des exceptions métier API
 
 ---
 
 # 🧑‍💻 User Story
 
 ## En tant que voyageur,
-
 Je veux connaître la météo d'une destination,
-
 Afin de savoir si les conditions sont adaptées à mon séjour.
 
 ---
@@ -40,15 +39,10 @@ Afin de savoir si les conditions sont adaptées à mon séjour.
 # ✅ Critères d'acceptation
 
 L'utilisateur doit pouvoir :
-
 ✔ Rechercher une destination.
-
 ✔ Obtenir ses coordonnées géographiques.
-
 ✔ Consulter la température actuelle.
-
 ✔ Voir une indication des conditions météo.
-
 ✔ Comprendre rapidement les informations affichées.
 
 ---
@@ -59,17 +53,11 @@ Après le Sprint 2 :
 
 ```text
 Utilisateur
-
 ↓
-
 Recherche une ville
-
 ↓
-
 Informations géographiques
-
 ↓
-
 Affichage :
 Ville
 Pays
@@ -83,41 +71,23 @@ Après le Sprint 3 :
 
 ```text
 Utilisateur
-
 ↓
-
 Recherche une ville
-
 ↓
-
 SearchController
-
 ↓
-
 GeoLocationService
-
 ↓
-
 CityDTO
-
 ↓
-
 WeatherService
-
 ↓
-
 Weather API
-
 ↓
-
 WeatherDTO
-
 ↓
-
 Twig
-
 ↓
-
 Affichage destination enrichie
 ```
 
@@ -128,11 +98,8 @@ Affichage destination enrichie
 ## API météo
 
 Une API météo gratuite sera intégrée.
-
 Objectif :
-
 Récupérer les informations nécessaires grâce aux coordonnées GPS obtenues lors du Sprint 2.
-
 Données recherchées :
 
 - température actuelle ;
@@ -149,18 +116,23 @@ Le sprint reprend l'architecture mise en place précédemment.
 
 ---
 
-## Service
-
-### WeatherService
+## WeatherService
 
 Responsabilités :
 
 - communiquer avec l'API météo ;
 - envoyer latitude et longitude ;
 - récupérer les données météo ;
-- transformer la réponse.
+- transmettre la réponse au mapper.
 
-Le service reste indépendant du contrôleur.
+
+## WeatherMapper
+
+Responsabilités :
+
+- transformer les données brutes de l'API ;
+- convertir les codes météo ;
+- préparer les données pour WeatherDTO.
 
 ---
 
@@ -169,30 +141,7 @@ Le service reste indépendant du contrôleur.
 ### WeatherDTO
 
 Objectif :
-
 Normaliser les données provenant de l'API.
-
-Exemple :
-
-Avant :
-
-```json
-{
- "temperature": 24.5,
- "weathercode": 1,
- "windspeed": 12
-}
-```
-
-Après :
-
-```text
-WeatherDTO
-
-temperature
-condition
-windSpeed
-```
 
 ---
 
@@ -211,7 +160,13 @@ src/
 │   ├── CityDTO.php
 │   └── WeatherDTO.php
 │
+├── Mapper/
+│   └── WeatherMapper.php
+│
 └── Exception/
+    ├── ApiException.php
+    ├── GeoLocationApiException.php
+    └── WeatherApiException.php
 ```
 
 ---
@@ -319,7 +274,8 @@ L'approche reste Mobile First.
 
 ## Desktop
 
-- informations destination et météo côte à côte ;
+- informations destination à gauche ;
+- météo et futures fonctionnalités à droite ;
 - préparation pour les futures cartes et widgets.
 
 ---

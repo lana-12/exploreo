@@ -1,64 +1,93 @@
 # Roadmap Exploreo
 
-## Sprint 0 — Initialisation du projet 
+---
 
-Objectif : mettre en place une base technique solide.
+# Sprint 0 — Initialisation du projet
+
+**Objectif :** mettre en place une base technique solide.
 
 - [x] Initialisation Symfony
 - [x] Configuration de la base de données
 - [x] Configuration Git
-- [x] Architecture du projet
+- [x] Définition de l'architecture du projet
+
 ---
 
-## Sprint 1 — Structure UX 
+# Sprint 1 — Interface utilisateur
 
-Objectif : permettre à l'utilisateur de comprendre Exploreo et tester l'expérience.
+**Objectif :** créer la première expérience utilisateur et poser les bases du design d'Exploreo.
 
 - [x] Configuration Webpack Encore
 - [x] Intégration SCSS
 - [x] Intégration Bootstrap 5
-- [X] Création de la page d'accueil
-- [X] Création de la navbar
-- [X] Création du hero principal
-- [X] Ajout du formulaire de recherche destination UI
-- [X] Création des premières sections UI
-- [X] Mise en place du design responsive mobile-first
-- [X] Création des composants SCSS
-
+- [x] Création de la page d'accueil
+- [x] Création de la navigation
+- [x] Création du Hero principal
+- [x] Intégration du formulaire de recherche
+- [x] Création des premières sections
+- [x] Mise en place du Responsive Design (Mobile First)
+- [x] Organisation des composants SCSS
 
 ---
 
 # Sprint 2 — Recherche et géolocalisation
 
-Objectif : permettre à l'utilisateur de rechercher une destination réelle grâce à une API externe.
-- [x] Intégration API Nominatim
-- [x] Recherche d'une ville
+**Objectif :** permettre la recherche d'une destination réelle grâce à une API externe.
+
+- [x] Intégration de l'API Nominatim
+- [x] Recherche d'une destination
 - [x] Récupération des coordonnées GPS
-- [x] Création du CityDTO
-- [x] Création du GeoLocationService
-- [x] Gestion des erreurs utilisateur
-- [x] Affichage dynamique des résultats dans Twig
+- [x] Création du `CityDTO`
+- [x] Création du `GeoLocationService`
+- [x] Gestion des erreurs API
 - [x] Mise en place du pattern PRG
+- [x] Affichage dynamique des résultats
 
 ---
 
-# Sprint 3 — Informations destination
+# Sprint 3 — Informations météorologiques
 
-Objectif : afficher les premières informations utiles.
+**Objectif :** enrichir la destination avec les premières données utiles au voyageur.
 
-- [ ] Intégration API météo
-- [ ] Affichage température
-- [ ] Conditions météo
-- [ ] Carte interactive
-
+- [x] Intégration de l'API Open-Meteo
+- [x] Création du `WeatherService`
+- [x] Création du `WeatherDTO`
+- [x] Création du `WeatherMapper`
+- [x] Affichage de la température actuelle
+- [x] Affichage des conditions météo
+- [x] Affichage de la vitesse du vent
+- [x] Gestion des erreurs API météo
+- [x] Responsive de la fiche météo
 
 ---
 
-# Sprint X — Déploiement - A prevoir ici
+# Sprint 4 — Cartographie
 
-## Objectif
+**Objectif :** visualiser la destination sur une carte interactive.
 
-Mettre Exploreo en production avec une procédure de déploiement propre.
+- [ ] Intégration de Leaflet
+- [ ] Affichage de la carte
+- [ ] Positionnement de la destination
+- [ ] Marqueur personnalisé
+- [ ] Responsive de la carte
+
+---
+
+# Sprint 5 — Découverte touristique
+
+**Objectif :** enrichir la destination avec des informations touristiques.
+
+- [ ] Activités
+- [ ] Points d'intérêt
+- [ ] Restaurants
+- [ ] Hébergements
+- [ ] Organisation des informations par sections
+
+---
+
+# Sprint 6 — Déploiement (Version 0.1)
+
+**Objectif :** mettre Exploreo en ligne avec ses premières fonctionnalités.
 
 ### Déploiement
 
@@ -66,7 +95,7 @@ Mettre Exploreo en production avec une procédure de déploiement propre.
 - [ ] Configurer les variables d'environnement
 - [ ] Compiler les assets (`npm run build`)
 - [ ] Vérifier les chemins des images
-- [ ] Déployer via FTP (Servange)
+- [ ] Déployer sur l'hébergement
 - [ ] Exécuter `composer install --no-dev`
 - [ ] Vider le cache Symfony
 - [ ] Vérifier le fonctionnement complet
@@ -76,48 +105,66 @@ Mettre Exploreo en production avec une procédure de déploiement propre.
 
 - [ ] Préparer un script de déploiement
 - [ ] Étudier un déploiement automatique (GitHub Actions)
----
-
-# Sprint 4 — Découverte touristique
-
-Objectif : enrichir la destination.
-
-- [ ] Points d'intérêt
-- [ ] Activités
-- [ ] Restaurants
-- [ ] Hébergements
-
 
 ---
 
-# Sprint 5 — Compte utilisateur
+# Sprint UX — Amélioration de l'expérience utilisateur
+
+**Objectif :** améliorer l'ergonomie et le design après la première mise en production.
+
+- [ ] Refonte du header destination
+- [ ] Amélioration des cartes d'informations
+- [ ] Refonte de la fiche destination
+- [ ] États de chargement (Skeleton Loader)
+- [ ] Amélioration des messages utilisateur
+- [ ] Animations et micro-interactions
+- [ ] Optimisation Responsive
+- [ ] Tests ergonomiques
+
+---
+
+# Sprint 7 — Espace utilisateur
+
+**Objectif :** permettre aux utilisateurs de personnaliser leur expérience.
 
 - [ ] Authentification
 - [ ] Favoris
-- [ ] Historique
-
+- [ ] Historique des recherches
+- [ ] Préférences utilisateur
 
 ---
 
-# Sprint 6 — Comparaison
+# Sprint 8 — Comparaison de destinations
+
+**Objectif :** comparer plusieurs destinations.
 
 - [ ] Comparaison de destinations
+- [ ] Tableau comparatif
 - [ ] Graphiques
 - [ ] Statistiques
 
-
 ---
 
-# Sprint 7 — Score personnalisé
+# Sprint 9 — Recommandations intelligentes
 
-- [ ] Création d'un score destination
+**Objectif :** proposer des recommandations personnalisées.
+
+- [ ] Création d'un score de destination
 - [ ] Critères personnalisés
-
-
----
-
-# Sprint 8 — Python & IA
-
 - [ ] Intégration Python
 - [ ] Analyse avancée
-- [ ] Recommandations IA
+- [ ] Recommandations basées sur l'IA
+
+---
+
+# Vision à long terme
+
+À terme, Exploreo permettra de :
+
+- 🌍 Rechercher une destination partout dans le monde
+- 🌤 Consulter la météo actuelle et les prévisions
+- 🗺 Visualiser la destination sur une carte interactive
+- 🎯 Découvrir les activités et points d'intérêt
+- ❤️ Enregistrer ses destinations favorites
+- 📊 Comparer plusieurs destinations
+- 🤖 Recevoir des recommandations personnalisées grâce à l'intelligence artificielle

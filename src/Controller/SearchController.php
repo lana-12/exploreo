@@ -5,7 +5,8 @@ namespace App\Controller;
 use App\Form\SearchType;
 use App\Service\GeoLocationService;
 use App\Service\WeatherService;
-use App\Exception\ApiException;
+use App\Exception\GeoLocationApiException;
+use App\Exception\WeatherApiException;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -32,10 +33,10 @@ final class SearchController extends AbstractController
             );
             try {
                 $city = $this->geoLocationService->search($destination);
-            } catch (ApiException $e) {
+            } catch (GeoLocationApiException $e) {
                 $this->addFlash(
                     'danger',
-                    'Le service de localisation est momentanément indisponible.'
+                    $e->getMessage()
                 );
                 return $this->redirectToRoute('app_home');
             }            
@@ -69,16 +70,21 @@ final class SearchController extends AbstractController
             return $this->redirectToRoute('app_home');
         }
 
-        $weather = $this->weatherService->getWeather(
-            $destination->latitude,
-            $destination->longitude
-        );
-
-
+        try {
+            $weather = $this->weatherService->getWeather(
+                $destination->latitude,
+                $destination->longitude
+            );
+        } catch (WeatherApiException $e) {
+            $this->addFlash(
+                'warning',
+                $e->getMessage()
+            );
+            $weather = null;
+        }
         return $this->render('search/result.html.twig', [
             'city' => $destination,
             'weather' => $weather,
-            
         ]);
     }
 }

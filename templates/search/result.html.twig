@@ -18,8 +18,11 @@
 
 			{# Colonne droite #}
 			<div class="col-12 col-lg-7">
-				{% include 'search/_weatherResult.html.twig' %}
+				{% if weather %}
+					{% include 'search/_weatherResult.html.twig' %}
+				{% endif %}
 				<div class="mt-4">
+
 					<div class="feature-card">
 						<h3>
 							🗺 Carte
