@@ -15,7 +15,7 @@ Utilisation :
 - Pays
 
 Statut :
-- Prévu pour le Sprint 1
+- Prévu pour le Sprint 2
 
 ---
 
@@ -26,13 +26,15 @@ Statut :
 Récupération des données météorologiques.
 
 Utilisation :
-- Température
-- Prévisions
-- Vent
-- Précipitations
+- Température actuelle
+- Conditions météo
+- Vitesse du vent
+- Fuseau horaire
+- Prévisions futures (évolution possible)
+
 
 Statut :
-- Prévu pour le Sprint 2
+- Intégré au Sprint 3
 
 ---
 

@@ -2,9 +2,8 @@
 
 namespace App\Service;
 
-
 use App\DTO\CityDTO;
-use App\Exception\ApiException;
+use App\Exception\GeoLocationApiException;
 use Symfony\Contracts\HttpClient\Exception\ExceptionInterface;
 use Symfony\Contracts\HttpClient\HttpClientInterface;
 
@@ -12,10 +11,9 @@ class GeoLocationService
 {
     public function __construct(
         private HttpClientInterface $client
-    ){}
-
-    public function search(string $city )
-    : ?CityDTO
+    ) {
+    }
+    public function search(string $city): ?CityDTO
     {
         try {
             $response = $this->client->request(
@@ -27,19 +25,21 @@ class GeoLocationService
                         'format' => 'json',
                         'limit' => 1,
                         'addressdetails' => 1,
-                    ]
+                    ],
                 ]
             );
-            $data = $response->toArray();
+            if ($response->getStatusCode() !== 200) {
+                throw new GeoLocationApiException();
+            }
+            $data = $response->toArray(false);
         } catch (ExceptionInterface $e) {
-            throw new ApiException(
-                'Impossible de contacter le service de localisation.',
-                0,
-                $e
+            throw new GeoLocationApiException(
+                previous: $e
             );
         }
-
-        // Aucun résultat trouvé
+        /*
+         * Aucune ville correspondante.
+         */
         if (empty($data)) {
             return null;
         }

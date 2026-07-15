@@ -126,8 +126,8 @@ npm run dev
 - [x] Sprint 0 — Initialisation du projet
 - [x] Sprint 1 — Interface utilisateur & expérience utilisateur
 - [x] Sprint 2 — Recherche de destination & géolocalisation API
+- [X] Sprint 3 — Informations météo d'une destination
 
-- [ ] Sprint 3 — Informations météo d'une destination
 - [ ] Sprint 4 — Carte interactive & localisation
 - [ ] Sprint 5 — Points d'intérêt et activités touristiques
 - [ ] Sprint 6 — Hébergements et informations pratiques
@@ -144,7 +144,6 @@ npm run dev
 
 ```text
 src/
-├── Api/
 ├── Cache/
 ├── Controller/
 ├── DTO/

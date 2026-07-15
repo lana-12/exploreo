@@ -1,0 +1,25 @@
+<div class=" weather-card">
+	<h3>
+		🌤 Météo actuelle
+	</h3>
+	<div class="weather-information">
+		<p>
+			<strong>Température :</strong>
+			{{ weather.temperature }}
+			°C
+		</p>
+		<p>
+			<strong>Conditions :</strong>
+			{{ weather.condition }}
+		</p>
+		<p>
+			<strong>Vent :</strong>
+			{{ weather.windSpeed }}
+			km/h
+		</p>
+		<p class="timezone">
+			Fuseau horaire :
+			{{ weather.timezone }}
+		</p>
+	</div>
+</div>
