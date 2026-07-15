@@ -144,7 +144,6 @@ npm run dev
 
 ```text
 src/
-├── Api/
 ├── Cache/
 ├── Controller/
 ├── DTO/

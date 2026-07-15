@@ -14,8 +14,7 @@ class GeoLocationService
         private HttpClientInterface $client
     ){}
 
-    public function search(string $city )
-    : ?CityDTO
+    public function search(string $city ): ?CityDTO
     {
         try {
             $response = $this->client->request(

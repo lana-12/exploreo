@@ -12,7 +12,6 @@ L'objectif est de séparer clairement les responsabilités de chaque couche de l
 
 ```text
 src/
-├── Api/
 ├── Cache/
 ├── Controller/
 ├── DTO/
