@@ -318,16 +318,9 @@ Les données météo serviront aux prochaines fonctionnalités :
 
 ---
 
-# 📌 Commit prévu
-
-```bash
-git add .
-
-git commit -m "feat: add destination weather information"
-```
 
 ---
 
 # ✅ Statut
 
-Sprint 3 : En préparation
+Sprint 3 : Terminé

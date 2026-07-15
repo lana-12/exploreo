@@ -361,14 +361,6 @@ Longitude :
 
 ---
 
-# 📌 Commit prévu
-
-```bash
-git add .
-
-git commit -m "feat: implement destination search with geolocation API"
-```
-
 ---
 
 # ✅ Statut
