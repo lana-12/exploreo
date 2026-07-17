@@ -16,14 +16,19 @@ L'objectif de ce sprint est de transformer les coordonnées géographiques récu
 
 À la fin du sprint :
 
-- [ ] Intégration d'une librairie cartographique JavaScript
-- [ ] Mise en place d'une carte interactive
-- [ ] Affichage automatique de la destination recherchée
-- [ ] Positionnement grâce aux coordonnées GPS
-- [ ] Création d'un marqueur personnalisé
-- [ ] Gestion du responsive de la carte
-- [ ] Intégration cohérente avec le design Exploreo
-
+- [x] Intégration d'une librairie cartographique JavaScript
+- [x] Mise en place d'une carte interactive
+- [x] Transmission des coordonnées GPS de Symfony vers JavaScript
+- [x] Affichage automatique de la destination recherchée
+- [x] Positionnement grâce aux coordonnées latitude / longitude
+- [x] Création d'un marqueur personnalisé Exploreo
+- [x] Ajout d'une popup destination
+- [x] Gestion du responsive de la carte
+- [x] Intégration cohérente avec le design Exploreo
+- [x] Ajout de plusieurs fonds de carte
+- [x] Gestion du zoom et des déplacements
+- [x] Ajout d'une animation de déplacement avec flyTo()
+- [x] Mise en place des premiers tests fonctionnels Symfony
 ---
 
 # 🧑‍💻 User Story
@@ -38,12 +43,13 @@ Afin de mieux comprendre sa localisation géographique.
 # ✅ Critères d'acceptation
 
 L'utilisateur doit pouvoir :
+
 ✔ Rechercher une destination.
 ✔ Obtenir les informations de localisation.
-✔ Voir la destination affichée sur une carte.
+✔ Voir la destination affichée sur une carte interactive.
 ✔ Identifier précisément l'emplacement grâce à un marqueur.
-✔ Utiliser la carte sur mobile et desktop.
-
+✔ Consulter la carte sur mobile et desktop.
+✔ Interagir avec la carte grâce aux contrôles Leaflet.
 ---
 
 # 🧭 Parcours utilisateur
@@ -132,6 +138,7 @@ Pays
 
 ## Frontend JavaScript
 
+
 Responsabilités :
 
 - initialiser la carte ;
@@ -141,7 +148,7 @@ Responsabilités :
 
 ---
 
-# 📁 Nouvelle structure prévue
+# 📁 Nouvelle structure 
 
 ```text
 assets/
@@ -233,37 +240,30 @@ L'approche reste Mobile First.
 - carte pleine largeur ;
 - hauteur adaptée à l'écran ;
 - affichage sous les informations principales.
+- interaction tactile.
 
 ## Desktop
 
-- carte intégrée dans la fiche destination ;
-- affichage possible en colonne avec météo et informations.
-
+- informations destination à gauche ;
+- météo et carte dans une colonne secondaire ;
+- espace réservé aux futures fonctionnalités touristiques.
 ---
 
-# 🧠 Compétences développées
-
-Ce sprint permettra de travailler :
-
-✔ Intégration d'une librairie JavaScript externe  
-✔ Communication Symfony / JavaScript  
-✔ Manipulation du DOM  
-✔ Gestion de données géographiques  
-✔ Affichage dynamique côté frontend  
-✔ Responsive design avancé  
-
----
 # 🧪 Tests
 
-Mise en place des premiers tests automatisés afin de sécuriser les fonctionnalités principales.
+Des premiers tests fonctionnels Symfony ont été ajoutés afin de sécuriser les fonctionnalités principales.
 
-Objectifs :
+Tests réalisés :
+- Vérification de l'accès à une destination.
+- Vérification de la transmission des coordonnées GPS.
+- Vérification de l'affichage des données météo.
+- Gestion d'une destination inconnue.
 
-- vérifier que la recherche d'une destination fonctionne ;
-- vérifier la transformation des données API ;
-- vérifier le comportement en cas d'erreur ;
-- sécuriser les futurs développements.
-
+```text
+4 tests
+10 assertions
+OK
+```
 
 ---
 
@@ -272,20 +272,21 @@ Objectifs :
 La carte servira de base aux prochaines fonctionnalités :
 
 ## Sprint 5
-
 - points d'intérêt ;
+- restaurants ;
+- monuments ;
 - activités touristiques ;
-- lieux à visiter.
+- hôtels.
 
 ## Versions futures
-
-- itinéraires ;
+- géolocalisation utilisateur ;
 - calcul de distances ;
-- recommandations selon la position ;
-- suggestions personnalisées.
+- itinéraires ;
+- recommandations personnalisées ;
+- intelligence artificielle.
 
 ---
 
 # ✅ Statut
 
-Sprint 4 : En préparation
+Sprint 4 : Terminé

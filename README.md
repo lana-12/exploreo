@@ -139,8 +139,8 @@ npm run dev
 - [x] Sprint 1 — Interface utilisateur & expérience utilisateur
 - [x] Sprint 2 — Recherche de destination & géolocalisation API
 - [X] Sprint 3 — Informations météo d'une destination
+- [X] Sprint 4 — Carte interactive & localisation
 
-- [ ] Sprint 4 — Carte interactive & localisation
 - [ ] Sprint 5 — Points d'intérêt et activités touristiques
 - [ ] Sprint 6 — Hébergements et informations pratiques
 - [ ] Sprint 7 — Expérience utilisateur avancée (favoris, historique)
