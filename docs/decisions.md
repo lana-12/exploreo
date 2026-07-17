@@ -141,3 +141,101 @@ DTO
 Si le nombre d'intégrations externes augmente, une couche Api pourra être réintroduite afin d'isoler les clients externes.
 
 ---
+
+rer nous-mêmes les assets de Leaflet ?
+
+### Décision
+
+Lors de l'intégration de Leaflet, la carte fonctionnait correctement mais le marqueur par défaut ne s'affichait pas.
+
+L'origine du problème ne provenait pas de Leaflet lui-même, mais de la manière dont la bibliothèque gère ses ressources graphiques.
+
+### Analyse
+
+Leaflet référence ses images directement depuis son propre dossier d'assets.
+
+À l'inverse, Symfony utilise Webpack Encore pour compiler, optimiser et déplacer les ressources du projet.
+
+Les chemins d'accès générés par Leaflet ne sont donc pas directement compatibles avec le fonctionnement de Webpack Encore.
+
+### Choix retenu
+
+Plutôt que de dépendre des assets internes de Leaflet, le projet utilise désormais un marqueur stocké dans les ressources de l'application.
+
+Le chemin de cette image est explicitement défini dans la configuration de Leaflet.
+
+### Pourquoi ce choix ?
+
+Cette approche permet :
+
+- de maîtriser complètement les assets utilisés ;
+- d'éviter les dépendances aux chemins internes d'une bibliothèque externe ;
+- d'assurer une compatibilité totale avec Webpack Encore ;
+- de garantir un fonctionnement stable après compilation des assets.
+
+### Enseignement
+
+Cette intégration a montré qu'une bibliothèque JavaScript peut fonctionner correctement tout en nécessitant des adaptations pour s'intégrer au système de gestion des assets de l'application.
+
+---
+
+# Décision n°7
+
+## Pourquoi conserver Leaflet plutôt que Google Maps ?
+
+### Décision
+
+Lors du Sprint 4, une réflexion a été menée concernant la technologie cartographique à utiliser dans Exploreo.
+
+Deux solutions ont été étudiées :
+
+- Leaflet + OpenStreetMap ;
+- Google Maps Platform.
+
+Google Maps propose de nombreuses fonctionnalités intégrées :
+
+- recherche de lieux ;
+- commerces ;
+- hôtels ;
+- restaurants ;
+- avis utilisateurs ;
+- photos ;
+- calcul d'itinéraires ;
+- Street View.
+
+Cependant, cette solution nécessite l'utilisation de plusieurs API Google, la gestion d'une clé API, le respect des quotas ainsi qu'une éventuelle facturation selon le volume de requêtes.
+
+### Choix retenu
+
+Le projet conserve Leaflet comme bibliothèque cartographique.
+
+Ce choix est cohérent avec les objectifs actuels d'Exploreo, qui privilégient une architecture modulaire et l'intégration progressive de services externes.
+
+### Pourquoi ce choix ?
+
+Leaflet offre plusieurs avantages :
+
+- intégration simple avec Symfony et Webpack Encore ;
+- solution open source largement adoptée ;
+- indépendance vis-à-vis d'un fournisseur unique ;
+- excellente base pour apprendre l'intégration d'APIs ;
+- architecture facilement extensible.
+
+Les futurs sprints enrichiront progressivement la carte grâce à des APIs spécialisées (points d'intérêt, activités, hôtels, restaurants, etc.) sans remettre en cause cette architecture.
+
+### Perspective d'évolution
+
+Une migration vers Google Maps Platform reste envisageable dans une future version de l'application.
+
+Cette évolution pourra être étudiée lorsque le projet nécessitera des fonctionnalités avancées comme :
+
+- les avis utilisateurs ;
+- les photos des établissements ;
+- les horaires d'ouverture ;
+- les itinéraires détaillés ;
+- Street View ;
+- des recommandations enrichies.
+
+À ce stade du projet, Leaflet répond pleinement aux objectifs techniques et pédagogiques d'Exploreo tout en laissant la possibilité d'évoluer vers Google Maps si les besoins fonctionnels le justifient.
+
+---

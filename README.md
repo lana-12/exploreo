@@ -29,11 +29,11 @@ Ce projet est développé progressivement selon une **méthode Agile**, avec une
 - Intégration de l'API Nominatim
 - Géolocalisation d'une ville
 - Normalisation des données avec un DTO
+- Météo
+- Carte interactive
 
 ## 🚀 À venir
 
-- Météo
-- Carte interactive
 - Points d'intérêt
 - Activités touristiques
 - Hébergements
@@ -45,6 +45,18 @@ Ce projet est développé progressivement selon une **méthode Agile**, avec une
 - Recommandations personnalisées
 - Intégration Python
 - Intelligence artificielle
+
+---
+## Cartographie
+
+Exploreo utilise Leaflet pour afficher les destinations recherchées.
+
+Fonctionnalités :
+- carte interactive ;
+- marqueur personnalisé ;
+- choix du fond de carte ;
+- popup destination ;
+- animation de déplacement.
 
 ---
 

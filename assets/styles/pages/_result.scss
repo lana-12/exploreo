@@ -54,6 +54,25 @@
 
     }
 
+/* =================
+   Leaflet
+   ================= */
+    .leaflet-card {
+
+        background: variables.$white;
+        padding: 1.5rem;
+        border-radius: variables.$radius-lg;
+        box-shadow: variables.$shadow-sm;
+        border: 1px solid variables.$border-color;
+        h3 {
+            color: variables.$nature;
+            font-size: 1.2rem;
+        }
+        p{
+            color: variables.$text-light;
+        }
+    }
+
     .feature-card {
 
         background: variables.$white;
