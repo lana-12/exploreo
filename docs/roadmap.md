@@ -61,27 +61,42 @@
 
 ---
 
-# Sprint 4 — Cartographie
+# Sprint 4 — Cartographie interactive
 
-**Objectif :** visualiser la destination sur une carte interactive.
+**Objectif :** visualiser la destination sur une carte interactive et enrichir l'expérience utilisateur grâce aux données géographiques.
 
-- [ ] Intégration de Leaflet
-- [ ] Affichage de la carte
-- [ ] Positionnement de la destination
-- [ ] Marqueur personnalisé
-- [ ] Responsive de la carte
+- [x] Intégration de Leaflet
+- [x] Configuration Leaflet avec Webpack Encore
+- [x] Chargement du CSS Leaflet
+- [x] Création du module JavaScript dédié (`map.js`)
+- [x] Transmission des coordonnées Symfony → JavaScript
+- [x] Affichage dynamique de la carte
+- [x] Positionnement automatique de la destination
+- [x] Création d'un marqueur personnalisé Exploreo
+- [x] Ajout d'une popup destination
+- [x] Gestion des contrôles de zoom
+- [x] Animation de déplacement avec `flyTo()`
+- [x] Gestion du responsive de la carte
+- [x] Intégration cohérente avec le design Exploreo
+- [x] Ajout des premiers tests fonctionnels Symfony
 
 ---
 
-# Sprint 5 — Découverte touristique
+# Sprint 5 — Découverte touristique et points d'intérêt
 
-**Objectif :** enrichir la destination avec des informations touristiques.
+**Objectif :** enrichir la carte Exploreo avec des informations utiles au voyageur.
 
-- [ ] Activités
-- [ ] Points d'intérêt
-- [ ] Restaurants
-- [ ] Hébergements
-- [ ] Organisation des informations par sections
+- [ ] Recherche de points d'intérêt
+- [ ] Affichage des activités touristiques
+- [ ] Ajout de marqueurs multiples
+- [ ] Catégorisation des lieux :
+    - restaurants
+    - monuments
+    - parcs
+    - commerces
+    - hébergements
+- [ ] Regroupement des marqueurs (clustering)
+- [ ] Interaction entre carte et informations touristiques
 
 ---
 
@@ -164,6 +179,7 @@
 - 🌍 Rechercher une destination partout dans le monde
 - 🌤 Consulter la météo actuelle et les prévisions
 - 🗺 Visualiser la destination sur une carte interactive
+- 📍 Explorer les points d'intérêt directement depuis la carte
 - 🎯 Découvrir les activités et points d'intérêt
 - ❤️ Enregistrer ses destinations favorites
 - 📊 Comparer plusieurs destinations

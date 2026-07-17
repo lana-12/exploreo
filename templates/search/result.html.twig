@@ -21,17 +21,10 @@
 				{% if weather %}
 					{% include 'search/_weatherResult.html.twig' %}
 				{% endif %}
-				<div class="mt-4">
 
-					<div class="feature-card">
-						<h3>
-							🗺 Carte
-						</h3>
-						<p>
-							Explorez la destination sur une carte interactive bientôt disponible.
-						</p>
-					</div>
-				</div>
+				{% if weather %}
+					{% include 'search/_leafletResult.html.twig' %}
+				{% endif %}
 			</div>
 		</div>
 

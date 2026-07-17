@@ -29,11 +29,11 @@ Ce projet est développé progressivement selon une **méthode Agile**, avec une
 - Intégration de l'API Nominatim
 - Géolocalisation d'une ville
 - Normalisation des données avec un DTO
+- Météo
+- Carte interactive
 
 ## 🚀 À venir
 
-- Météo
-- Carte interactive
 - Points d'intérêt
 - Activités touristiques
 - Hébergements
@@ -45,6 +45,18 @@ Ce projet est développé progressivement selon une **méthode Agile**, avec une
 - Recommandations personnalisées
 - Intégration Python
 - Intelligence artificielle
+
+---
+## Cartographie
+
+Exploreo utilise Leaflet pour afficher les destinations recherchées.
+
+Fonctionnalités :
+- carte interactive ;
+- marqueur personnalisé ;
+- choix du fond de carte ;
+- popup destination ;
+- animation de déplacement.
 
 ---
 
@@ -127,8 +139,8 @@ npm run dev
 - [x] Sprint 1 — Interface utilisateur & expérience utilisateur
 - [x] Sprint 2 — Recherche de destination & géolocalisation API
 - [X] Sprint 3 — Informations météo d'une destination
+- [X] Sprint 4 — Carte interactive & localisation
 
-- [ ] Sprint 4 — Carte interactive & localisation
 - [ ] Sprint 5 — Points d'intérêt et activités touristiques
 - [ ] Sprint 6 — Hébergements et informations pratiques
 - [ ] Sprint 7 — Expérience utilisateur avancée (favoris, historique)
