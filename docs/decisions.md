@@ -142,40 +142,26 @@ Si le nombre d'intégrations externes augmente, une couche Api pourra être réi
 
 ---
 
-rer nous-mêmes les assets de Leaflet ?
+# Décision n°6
 
-### Décision
-
+## Gestion des assets Leaflet avec Webpack Encore
 Lors de l'intégration de Leaflet, la carte fonctionnait correctement mais le marqueur par défaut ne s'affichait pas.
-
 L'origine du problème ne provenait pas de Leaflet lui-même, mais de la manière dont la bibliothèque gère ses ressources graphiques.
 
 ### Analyse
-
 Leaflet référence ses images directement depuis son propre dossier d'assets.
-
 À l'inverse, Symfony utilise Webpack Encore pour compiler, optimiser et déplacer les ressources du projet.
-
 Les chemins d'accès générés par Leaflet ne sont donc pas directement compatibles avec le fonctionnement de Webpack Encore.
 
 ### Choix retenu
-
 Plutôt que de dépendre des assets internes de Leaflet, le projet utilise désormais un marqueur stocké dans les ressources de l'application.
-
 Le chemin de cette image est explicitement défini dans la configuration de Leaflet.
-
-### Pourquoi ce choix ?
-
 Cette approche permet :
-
 - de maîtriser complètement les assets utilisés ;
 - d'éviter les dépendances aux chemins internes d'une bibliothèque externe ;
 - d'assurer une compatibilité totale avec Webpack Encore ;
 - de garantir un fonctionnement stable après compilation des assets.
 
-### Enseignement
-
-Cette intégration a montré qu'une bibliothèque JavaScript peut fonctionner correctement tout en nécessitant des adaptations pour s'intégrer au système de gestion des assets de l'application.
 
 ---
 
@@ -184,16 +170,13 @@ Cette intégration a montré qu'une bibliothèque JavaScript peut fonctionner co
 ## Pourquoi conserver Leaflet plutôt que Google Maps ?
 
 ### Décision
-
 Lors du Sprint 4, une réflexion a été menée concernant la technologie cartographique à utiliser dans Exploreo.
 
 Deux solutions ont été étudiées :
-
 - Leaflet + OpenStreetMap ;
 - Google Maps Platform.
 
 Google Maps propose de nombreuses fonctionnalités intégrées :
-
 - recherche de lieux ;
 - commerces ;
 - hôtels ;
@@ -206,29 +189,21 @@ Google Maps propose de nombreuses fonctionnalités intégrées :
 Cependant, cette solution nécessite l'utilisation de plusieurs API Google, la gestion d'une clé API, le respect des quotas ainsi qu'une éventuelle facturation selon le volume de requêtes.
 
 ### Choix retenu
-
 Le projet conserve Leaflet comme bibliothèque cartographique.
-
 Ce choix est cohérent avec les objectifs actuels d'Exploreo, qui privilégient une architecture modulaire et l'intégration progressive de services externes.
 
 ### Pourquoi ce choix ?
-
 Leaflet offre plusieurs avantages :
-
 - intégration simple avec Symfony et Webpack Encore ;
 - solution open source largement adoptée ;
 - indépendance vis-à-vis d'un fournisseur unique ;
 - excellente base pour apprendre l'intégration d'APIs ;
 - architecture facilement extensible.
-
 Les futurs sprints enrichiront progressivement la carte grâce à des APIs spécialisées (points d'intérêt, activités, hôtels, restaurants, etc.) sans remettre en cause cette architecture.
 
 ### Perspective d'évolution
-
 Une migration vers Google Maps Platform reste envisageable dans une future version de l'application.
-
 Cette évolution pourra être étudiée lorsque le projet nécessitera des fonctionnalités avancées comme :
-
 - les avis utilisateurs ;
 - les photos des établissements ;
 - les horaires d'ouverture ;
@@ -239,3 +214,106 @@ Cette évolution pourra être étudiée lorsque le projet nécessitera des fonct
 À ce stade du projet, Leaflet répond pleinement aux objectifs techniques et pédagogiques d'Exploreo tout en laissant la possibilité d'évoluer vers Google Maps si les besoins fonctionnels le justifient.
 
 ---
+
+---
+
+# Décision n°8
+
+## Pourquoi utiliser des Enum pour représenter les catégories métier ?
+
+### Décision
+
+Les catégories utilisées dans Exploreo ne sont pas directement exposées depuis les données provenant des APIs externes.
+Les valeurs reçues sont normalisées dans des catégories internes propres à l'application grâce à l'utilisation d'Enum PHP.
+
+Exemple :
+Les données OpenStreetMap peuvent retourner différentes valeurs :
+```text
+tourism=museum
+historic=castle
+historic=monument
+amenity=restaurant
+leisure=park
+```
+
+Ces valeurs sont ensuite transformées dans les catégories utilisées par Exploreo :
+
+```text
+MONUMENT
+RESTAURANT
+PARK
+```
+
+---
+
+## Pourquoi ce choix ?
+
+L'utilisation d'Enum permet :
+* de limiter les valeurs possibles dans l'application ;
+* d'éviter les erreurs de saisie ou les incohérences ;
+* d'améliorer la lisibilité du code ;
+* de centraliser les catégories métier ;
+* de faciliter les évolutions futures.
+
+Sans Enum, une catégorie pourrait être représentée par une simple chaîne de caractères :
+
+```php
+$category = "restaurant";
+```
+
+Cette approche autorise cependant des valeurs incorrectes :
+
+```php
+$category = "restaurent";
+```
+
+ou :
+
+```php
+$category = "food";
+```
+
+L'application accepterait alors des valeurs qui ne correspondent pas au modèle métier attendu.
+
+---
+
+## Exemple dans Exploreo
+
+```php
+enum PoiCategory: string
+{
+    case RESTAURANT = 'restaurant';
+    case MONUMENT = 'monument';
+    case PARK = 'park';
+}
+```
+
+Les catégories de points d'intérêt deviennent ainsi des valeurs contrôlées par l'application.
+
+---
+
+## Rôle dans l'architecture
+
+L'Enum intervient lors de la transformation des données externes :
+
+```text
+OpenStreetMap
+      |
+      |
+      ↓
+PointOfInterestMapper
+      |
+      |
+      ↓
+PoiCategory Enum
+      |
+      |
+      ↓
+PointOfInterestDTO
+```
+
+Le Mapper est responsable de convertir les différentes appellations fournies par l'API vers le vocabulaire métier utilisé par Exploreo.
+L'application reste ainsi plus robuste et plus facile à faire évoluer.
+
+---
+
