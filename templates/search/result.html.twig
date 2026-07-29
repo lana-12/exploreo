@@ -2,7 +2,7 @@
 
 {% block title %}
 	{{ city.name }}
-	- Exploreo
+	- {{ parent() }}
 {% endblock %}
 
 {% block body %}
@@ -22,25 +22,92 @@
 					{% include 'search/_weatherResult.html.twig' %}
 				{% endif %}
 
-				{% if weather %}
+				{% if city.latitude and city.longitude %}
 					{% include 'search/_leafletResult.html.twig' %}
 				{% endif %}
 			</div>
 		</div>
 
 		{# Activités pleine largeur #}
-		<div class="row mt-5">
-			<div class="col-12">
-				<div class="feature-card">
-					<h3>
-						🎯 Activités
-					</h3>
-					<p>
-						Découvrez les activités à proximité bientôt disponible.
-					</p>
+<div class="row mt-5">
+<div class="col-12">
+
+<div class="feature-card">
+	<h3>
+		🎯 Activités
+	</h3>
+	<p>
+		Découvrez les activités à proximité bientôt disponible.
+	</p>
+	{# <pre>
+		{{ dump(pointsOfInterest) }}
+	</pre> #}
+</div>
+</div>
+</div>
+
+{# 
+{% if pointsOfInterest is not empty %}
+
+	<div class="row g-3">
+
+		{% for poi in pointsOfInterest %}
+
+			<div class="col-md-4">
+
+				<div class="card h-100">
+
+					<div class="card-body">
+
+						<h5>
+							{{ poi.name }}
+						</h5>
+
+
+{% if poi.address.formattedAddress %}
+	<p>
+		📍
+		{{ poi.address.formattedAddress }}
+	</p>
+{% endif %}
+
+
+
+{% if poi.phone %}
+	<p>
+		☎️
+		{{ poi.phone }}
+	</p>
+{% endif %}
+
+
+{% if poi.cuisines %}
+	<p>
+		🍽️
+		{{ poi.cuisines|join(', ') }}
+	</p>
+{% endif %}
+
+
+					</div>
+
 				</div>
+
 			</div>
-		</div>
+
+		{% endfor %}
+
+	</div>
+
+{% else %}
+
+	<p>
+		Aucun lieu trouvé.
+	</p>
+
+{% endif %} #}
+
+
 
 	</div>
 </section>

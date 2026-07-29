@@ -7,13 +7,22 @@ use App\Exception\GeoLocationApiException;
 use Symfony\Contracts\HttpClient\Exception\ExceptionInterface;
 use Symfony\Contracts\HttpClient\HttpClientInterface;
 
-class GeoLocationService
+final class GeoLocationService
 {
     public function __construct(
-        private HttpClientInterface $client
+        private readonly HttpClientInterface $client,
     ) {
     }
-    public function search(string $city): ?CityDTO
+
+    /**
+     * Recherche une destination.
+     *
+     * Plusieurs résultats peuvent être retournés
+     * car un même nom peut correspondre à plusieurs lieux.
+     *
+     * @return CityDTO[]
+     */
+    public function search(string $city): array
     {
         try {
             $response = $this->client->request(
@@ -23,32 +32,65 @@ class GeoLocationService
                     'query' => [
                         'q' => $city,
                         'format' => 'json',
-                        'limit' => 1,
+                        'limit' => 10,
                         'addressdetails' => 1,
                     ],
                 ]
             );
+
             if ($response->getStatusCode() !== 200) {
                 throw new GeoLocationApiException();
             }
+
             $data = $response->toArray(false);
         } catch (ExceptionInterface $e) {
             throw new GeoLocationApiException(
                 previous: $e
             );
         }
-        /*
-         * Aucune ville correspondante.
-         */
-        if (empty($data)) {
-            return null;
+        $cities = [];
+        $existingCities  = [];
+        foreach ($data as $result) {
+            $country = $result['address']['country'] ?? 'Pays inconnu';
+            $state = $result['address']['state'] ?? null;
+            $cityKey = strtolower(
+                ($result['name'] ?? '') 
+                . '_' 
+                . $country 
+                . '_' 
+                . ($state ?? '')
+            );
+            if (isset($existingCities[$cityKey])) {
+                continue;
+            }
+            $existingCities[$cityKey] = true;
+            $cities[] = $this->createCityDTO([
+                'name' => $result['name'] ?? '',
+                'displayName' => $result['display_name'] ?? '',
+                'country' => $result['address']['country'] ?? 'Pays inconnu',
+                'state' => $result['address']['state'] ?? null,
+                'postcode' => $result['address']['postcode'] ?? null,
+                'latitude' => (float) $result['lat'],
+                'longitude' => (float) $result['lon'],
+            ]);
         }
-        $result = $data[0];
+
+        return $cities;
+    }
+
+    /**
+     * Construit un DTO représentant une destination.
+     */
+    public function createCityDTO(array $data): CityDTO
+    {
         return new CityDTO(
-            $result['name'] ?? $result['display_name'],
-            $result['address']['country'] ?? 'Pays inconnu',
-            (float) $result['lat'],
-            (float) $result['lon']
+            $data['name'],
+            $data['displayName'],
+            $data['country'],
+            $data['state'] ?? null,
+            $data['postcode'] ?? null,
+            (float) $data['latitude'],
+            (float) $data['longitude'],
         );
     }
 }

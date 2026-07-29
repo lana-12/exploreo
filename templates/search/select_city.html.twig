@@ -1,0 +1,66 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}
+	Choisir une destination
+{% endblock %}
+
+{% block body %}
+
+	<div class="container py-5">
+
+		<h1 class="mb-4">
+			Plusieurs destinations trouvées
+		</h1>
+
+		<p>
+			Plusieurs lieux correspondent à votre recherche.
+			        Veuillez sélectionner la bonne destination.
+		</p>
+
+		<div class="row">
+
+			{% for city in cities %}
+				<div class="col-md-6 mb-3">
+
+					<div class="card h-100 shadow-sm">
+
+						<div class="card-body">
+
+							<h5 class="card-title">
+								📍
+								{{ city.name }}
+							</h5>
+
+							<p class="card-text">
+								{{ city.displayName }}
+							</p>
+
+							<p class="text-muted">
+								{{ city.country }}
+								{% if city.state %}
+									-
+									{{ city.state }}
+								{% endif %}
+							</p>
+
+
+							<a href="{{ path('app_explore_destination', { name: city.name, displayName: city.displayName, country: city.country, state: city.state, postcode: city.postcode, lat: city.latitude, lon: city.longitude }) }}" class="btn btn-primary">
+
+								Choisir cette destination
+
+							</a>
+
+
+						</div>
+
+					</div>
+
+				</div>
+
+			{% endfor %}
+
+		</div>
+
+	</div>
+
+{% endblock %}
